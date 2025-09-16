@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap");
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: black !important;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-weight: 600 !important;
+}
+
+/* Global text visibility override */
+* {
+  color: black !important;
+  font-weight: 600 !important;
+}
+
+/* Exceptions for elements that should remain white text */
+.text-white,
+.bg-blue-500,
+.bg-blue-500 *,
+.bg-blue-600,
+.bg-blue-600 *,
+.bg-red-500,
+.bg-red-500 *,
+.bg-green-500,
+.bg-green-500 *,
+button[class*="bg-blue"],
+button[class*="bg-blue"] *,
+button[class*="bg-green"],
+button[class*="bg-green"] *,
+button[class*="bg-red"],
+button[class*="bg-red"] * {
+  color: white !important;
+  font-weight: 700 !important;
+}
+
+/* Ensure all headings are black and bold */
+h1, h2, h3, h4, h5, h6 {
+  color: black !important;
+  font-weight: 700 !important;
+}
+
+/* Ensure all paragraphs and spans are black */
+p, span, div, label {
+  color: black !important;
+  font-weight: 600 !important;
+}
+
+/* Input styling */
+input, textarea, select {
+  color: black !important;
+  font-weight: 600 !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #4B5563 !important;
+  font-weight: 600 !important;
+}

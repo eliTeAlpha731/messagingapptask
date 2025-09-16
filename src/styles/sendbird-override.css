@@ -1,0 +1,227 @@
+/* Sendbird UIKit CSS Override to fix @import order issues */
+/* All @import statements must come first in CSS files */
+
+/* Load the actual Sendbird styles using a different approach */
+.sendbird-app {
+  /* Base Sendbird App Styles */
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--sendbird-light-onlight-01, #000000);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.42857143;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: row;
+  background-color: #ffffff;
+}
+
+/* Ensure proper layout for Sendbird components */
+.sendbird-app > div {
+  height: 100%;
+  width: 100%;
+  display: flex;
+}
+
+/* Fix for dark background issue */
+.sendbird-app,
+.sendbird-app * {
+  background-color: inherit;
+}
+
+/* Override any dark theme that might be applied */
+.sendbird-app .sendbird-channel-list,
+.sendbird-app .sendbird-channel,
+.sendbird-app .sendbird-conversation {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Sendbird Channel List Styles */
+.sendbird-channel-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--sendbird-light-background-50, #ffffff);
+}
+
+/* Sendbird Channel Styles */
+.sendbird-channel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--sendbird-light-background-50, #ffffff);
+}
+
+/* Sendbird Message Input Styles */
+.sendbird-message-input {
+  border: 1px solid var(--sendbird-light-background-300, #e0e0e0);
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.sendbird-message-input:focus {
+  border-color: var(--sendbird-light-primary-500, #491389);
+}
+
+/* Sendbird Button Styles */
+.sendbird-button--primary {
+  background-color: var(--sendbird-light-primary-500, #491389);
+  color: var(--sendbird-light-background-50, #ffffff);
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sendbird-button--primary:hover {
+  background-color: var(--sendbird-light-primary-400, #6211c8);
+}
+
+/* Sendbird Message Styles */
+.sendbird-message {
+  padding: 8px 16px;
+  margin: 4px 0;
+  border-radius: 16px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.sendbird-message--outgoing {
+  background-color: var(--sendbird-light-primary-500, #491389);
+  color: var(--sendbird-light-background-50, #ffffff);
+  margin-left: auto;
+}
+
+.sendbird-message--incoming {
+  background-color: var(--sendbird-light-background-200, #eeeeee);
+  color: var(--sendbird-light-onlight-01, #000000);
+  margin-right: auto;
+}
+
+/* Avatar Styles */
+.sendbird-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--sendbird-light-background-300, #e0e0e0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sendbird-light-onlight-01, #000000);
+}
+
+/* Loading Spinner */
+.sendbird-spinner {
+  border: 2px solid var(--sendbird-light-background-300, #e0e0e0);
+  border-top: 2px solid var(--sendbird-light-primary-500, #491389);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: sendbird-spin 1s linear infinite;
+}
+
+@keyframes sendbird-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Channel List Item */
+.sendbird-channel-preview {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--sendbird-light-background-200, #eeeeee);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sendbird-channel-preview:hover {
+  background-color: var(--sendbird-light-background-100, #f7f7f7);
+}
+
+/* Header Styles */
+.sendbird-chat-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--sendbird-light-background-200, #eeeeee);
+  background-color: var(--sendbird-light-background-50, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Message List */
+.sendbird-conversation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Input Container */
+.sendbird-message-input-wrapper {
+  padding: 16px;
+  border-top: 1px solid var(--sendbird-light-background-200, #eeeeee);
+  background-color: var(--sendbird-light-background-50, #ffffff);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Theme Variables (Light Theme) */
+:root {
+  --sendbird-light-primary-500: #491389;
+  --sendbird-light-primary-400: #6211c8;
+  --sendbird-light-primary-300: #8b5cf6;
+  --sendbird-light-primary-200: #c4b5fd;
+  --sendbird-light-primary-100: #e9d5ff;
+  --sendbird-light-secondary-500: #007eff;
+  --sendbird-light-secondary-400: #0496ff;
+  --sendbird-light-secondary-300: #5fb3ff;
+  --sendbird-light-secondary-200: #9dd1ff;
+  --sendbird-light-secondary-100: #cce8ff;
+  --sendbird-light-information-100: #b3e5fc;
+  --sendbird-light-success-100: #c8e6c9;
+  --sendbird-light-error-100: #ffcdd2;
+  --sendbird-light-background-700: #000000;
+  --sendbird-light-background-600: #161616;
+  --sendbird-light-background-500: #2c2c2c;
+  --sendbird-light-background-400: #393939;
+  --sendbird-light-background-300: #a8a8a8;
+  --sendbird-light-background-200: #eeeeee;
+  --sendbird-light-background-100: #f7f7f7;
+  --sendbird-light-background-50: #ffffff;
+  --sendbird-light-onlight-01: #000000;
+  --sendbird-light-onlight-02: #2c2c2c;
+  --sendbird-light-onlight-03: #636363;
+  --sendbird-light-onlight-04: #a8a8a8;
+  --sendbird-light-shadow-01: 0 1px 5px 0 rgba(33, 34, 66, 0.12), 0 0 3px 0 rgba(0, 0, 0, 0.08), 0 2px 1px -1px rgba(0, 0, 0, 0.05);
+  --sendbird-light-shadow-02: 0 3px 5px -3px rgba(33, 34, 66, 0.12), 0 3px 14px 2px rgba(0, 0, 0, 0.08), 0 8px 10px 1px rgba(0, 0, 0, 0.05);
+  --sendbird-light-shadow-03: 0 6px 10px -5px rgba(33, 34, 66, 0.12), 0 6px 30px 5px rgba(0, 0, 0, 0.08), 0 16px 24px 2px rgba(0, 0, 0, 0.05);
+  --sendbird-light-shadow-04: 0 9px 15px -7px rgba(33, 34, 66, 0.12), 0 9px 46px 8px rgba(0, 0, 0, 0.08), 0 24px 38px 3px rgba(0, 0, 0, 0.05);
+  --sendbird-add-reaction-button-background: rgba(0, 0, 0, 0.12);
+  --sendbird-tooltip-background: rgba(0, 0, 0, 0.8);
+  --sendbird-message-input-border-active: #007eff;
+  --sendbird-button-border-focus: #007eff;
+  --sendbird-iconbutton-color: #007eff;
+  --sendbird-reaction-button-line-color: rgba(0, 0, 0, 0.32);
+  --sendbird-file-message-icon-color: #007eff;
+  --sendbird-mention-bg-color: rgba(0, 126, 255, 0.1);
+  --sendbird-mention-text-color: #007eff;
+  --sendbird-admin-message-background-color: rgba(0, 0, 0, 0.12);
+  --sendbird-message-balloon-background-color: #ffffff;
+  --sendbird-mention-user-bg-color: rgba(116, 97, 195, 0.1);
+  --sendbird-mention-user-text-color: #7461c3;
+  --sendbird-text-field-disabled-color: rgba(0, 0, 0, 0.32);
+  --sendbird-dropdown-text-color: #000000;
+  --sendbird-message-text-color: #000000;
+}
